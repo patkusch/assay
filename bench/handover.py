@@ -32,7 +32,7 @@ CUTOFFS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99)
 
 def load(path: str, cond: str) -> dict[str, dict]:
     """{item id: {"task", "correct", "confidence", "unsure", "ms"}} for the test split."""
-    rec = json.load(open(path))
+    rec = json.loads(Path(path).read_text(encoding="utf-8"))
     out: dict[str, dict] = {}
     for task, t in rec["tasks"].items():
         for it in t["items"]:
@@ -162,8 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         print("--cutoffs wants numbers between 0 and 1, comma-separated, like 0.6,0.7,0.8", file=sys.stderr)
         return 2
     rows = sweep(small, big, cutoffs)
-    name = lambda p: json.load(open(p))["config"].get("model", Path(p).stem)  # noqa: E731
-    small_name = name(a.small) + (" (word scoring)" if json.load(open(a.small))["config"].get("scoring") == "word" else "")
+    name = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))["config"].get("model", Path(p).stem)  # noqa: E731
+    small_name = name(a.small) + (" (word scoring)" if json.loads(Path(a.small).read_text(encoding="utf-8"))["config"].get("scoring") == "word" else "")
     md = markdown(rows, small_name, name(a.big), a.cond)
     if a.out:
         Path(a.out + ".json").write_text(json.dumps({"small": a.small, "big": a.big, "cond": a.cond, "rows": rows}, indent=2) + "\n")
