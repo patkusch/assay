@@ -24,7 +24,7 @@ CONDS = ("single", "shuffled", "calibrated", "plain")
 
 def load(path: str) -> dict:
     """{item id: {"task", cond: (confidence, correct), cond+"_flip": 0/1}} for the test split."""
-    rec = json.load(open(path))
+    rec = json.loads(Path(path).read_text(encoding="utf-8"))
     out: dict = {}
     for task, t in rec["tasks"].items():
         for it in t["items"]:
