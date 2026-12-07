@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The benchmark scripts and the worker adapter now close every file and pipe they open, and stopping a worker waits for it to finish. Before, a test run printed well over a hundred "unclosed file" warnings, which would have hidden a real one.
 - `assay --version` prints the version.
 - The request file is closed after it is read. Before, a warning about the open file could end up mixed into the error output.
 - **Hand-over to a bigger model.** `--handover MODEL --handover-below P` (and `assay.handover.decide_with_handover`): the small model answers when it is sure, the big one takes the rest, and each answer says which model gave it. Measured from saved receipts (`bench/handover.py`): gemma3 4B handing up below 70% sent 49% of items to the 12B and got 89.4% against 90.0% for the 12B alone, in 38% less time; handing up the same share at random got 81.9%. One live call with both models is recorded in `bench/receipts/handover-live-2026-11-07.md`. `--handover-calibration` gives the big model its own calibration file; the hand-over table shows how the handed-up items fared with each model and a noise interval for each rule's gap to the big model alone. The response carries `handed_over`, the count of questions the big model took, and the pretty view and the serve start-up line say so too.
