@@ -49,6 +49,7 @@ class RetryTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_it_gives_up_loudly_after_the_retries(self):
         srv, calls = server([0.6])
@@ -59,6 +60,7 @@ class RetryTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)  # the original try plus one retry, no more
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_retries_can_be_switched_off(self):
         srv, calls = server([0.6])
@@ -69,6 +71,7 @@ class RetryTests(unittest.TestCase):
             self.assertEqual(len(calls), 1)
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_other_errors_are_not_retried(self):
         b = OllamaBackend("m", "http://127.0.0.1:1", timeout=0.5, retries=3)  # nothing listens on port 1

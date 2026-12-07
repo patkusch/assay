@@ -23,6 +23,7 @@ class CorsTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 urllib.request.urlopen(req)
             self.assertEqual(cm.exception.code, 404)
+            cm.exception.close()
         finally:
             srv.shutdown()
             srv.server_close()
