@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+from pathlib import Path
 
 
 def ece(rows, bins=10):
@@ -54,7 +55,7 @@ def main() -> None:
     ap.add_argument("receipts")
     ap.add_argument("--draws", type=int, default=2000)
     args = ap.parse_args()
-    items = collect(json.load(open(args.receipts)))
+    items = collect(json.loads(Path(args.receipts).read_text(encoding="utf-8")))
     rng = random.Random(0)
     n = len(items)
     gaps = {
