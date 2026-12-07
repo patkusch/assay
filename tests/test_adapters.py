@@ -70,6 +70,15 @@ class PlumbingTests(unittest.TestCase):
         self.assertAlmostEqual(lp[0], math.log(FLOOR))          # a probability of exactly 0 is floored, never -inf
         self.assertAlmostEqual(lp[1], math.log(0.5))
 
+    def test_close_stops_the_worker_waits_for_it_and_closes_its_pipes(self):
+        self.b.logprobs("x", NOUL, NOUL.labels())
+        proc = self.b.proc
+        self.b.close()
+        self.assertIsNone(self.b.proc)
+        self.assertIsNotNone(proc.returncode, "the worker was waited for, not left as a zombie")
+        self.assertTrue(proc.stdin.closed and proc.stdout.closed)
+        self.b.close()  # a second close does nothing
+
     def test_worker_is_kept_alive_across_calls(self):
         self.b.logprobs("x", NOUL, NOUL.labels())
         pid = self.b.proc.pid

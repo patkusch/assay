@@ -81,9 +81,19 @@ class WorkerBackend:
         return line
 
     def close(self) -> None:
-        if self.proc and self.proc.poll() is None:
-            self.proc.kill()
-        self.proc = None
+        """Stop the worker, wait for it to finish, and close the pipes to it."""
+        proc, self.proc = self.proc, None
+        if proc is None:
+            return
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+        for stream in (proc.stdin, proc.stdout):
+            if stream:
+                try:
+                    stream.close()
+                except OSError:  # the worker went away with something still unsent
+                    pass
 
     def __enter__(self):
         return self
