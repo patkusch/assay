@@ -61,7 +61,7 @@ def main(argv=None) -> int:
     ap.add_argument("--cond", choices=["single", "shuffled", "calibrated"], default="shuffled")
     ap.add_argument("--out")
     args = ap.parse_args(argv)
-    rec = json.load(open(args.receipts))
+    rec = json.loads(Path(args.receipts).read_text(encoding="utf-8"))
     rows = [r for r in rec["tasks"][args.task]["items"] if r["split"] == "test" and args.cond in r]
     if not rows:
         raise SystemExit(f"no test items with condition {args.cond!r} in task {args.task!r}")
