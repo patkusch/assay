@@ -25,6 +25,7 @@ class CorsTests(unittest.TestCase):
             self.assertEqual(cm.exception.code, 404)
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_opt_in_allows_the_named_origin_and_answers_the_permission_check(self):
         srv, base = start(cors="https://patkusch.github.io")
@@ -42,6 +43,7 @@ class CorsTests(unittest.TestCase):
                 self.assertIn("answers", json.loads(r.read()))
         finally:
             srv.shutdown()
+            srv.server_close()
 
 
 if __name__ == "__main__":
