@@ -70,9 +70,10 @@ class WorkerBackend:
     def _readline(self, timeout: float) -> str:
         import selectors
         assert self.proc and self.proc.stdout
-        sel = selectors.DefaultSelector()
-        sel.register(self.proc.stdout, selectors.EVENT_READ)
-        if not sel.select(timeout):
+        with selectors.DefaultSelector() as sel:
+            sel.register(self.proc.stdout, selectors.EVENT_READ)
+            ready = sel.select(timeout)
+        if not ready:
             self.close()
             raise BackendError(f"{self.name}: worker timed out after {timeout:.0f}s")
         line = self.proc.stdout.readline()
