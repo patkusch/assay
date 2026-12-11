@@ -33,7 +33,7 @@ def main() -> None:
         plain, chunked = d["padded_plain"], d["padded_chunked"]
         L.append(f"| {label} | {plain:.1%} | {chunked:.1%} | {'yes' if chunked > plain else 'no'} |")
     L += ["", "**None beat doing nothing.** Full explanation and per-task tables: "
-              "[docs/LONG_INPUT.md](../docs/LONG_INPUT.md). The recommendation is to keep the state short, not to "
+              "[docs/LONG_INPUT.md](../../docs/LONG_INPUT.md). The recommendation is to keep the state short, not to "
               "pick one of these.", ""]
     out = BENCH / "receipts" / "longinput-summary.md"
     out.write_text("\n".join(L) + "\n")
