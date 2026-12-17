@@ -156,6 +156,9 @@ class OptionChecks(unittest.TestCase):
     def test_orders_must_be_1_or_more(self):
         for n in ("0", "-2"):
             self.assertIn("--orders must be 1 or more", self.refused("--orders", n))
+    def test_timeout_must_be_more_than_0(self):
+        for secs in ("0", "-5"):
+            self.assertIn("--timeout must be more than 0 seconds", self.refused("--timeout", secs))
 
 if __name__ == "__main__":
     unittest.main()

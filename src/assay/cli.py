@@ -115,6 +115,8 @@ def _check_options(args) -> None:
     floor = getattr(args, "confidence_floor", 0.0)
     if not 0 <= floor <= 1:
         raise BadRequest(f"--confidence-floor must be from 0 to 1 (got {floor}); 0.8 means abstain below 80% sure")
+    if getattr(args, "timeout", 1) <= 0:
+        raise BadRequest(f"--timeout must be more than 0 seconds (got {args.timeout})")
     if getattr(args, "orders", 1) < 1:
         raise BadRequest(f"--orders must be 1 or more (got {args.orders})")
     if getattr(args, "handover_calibration", None) and not getattr(args, "handover", None):
