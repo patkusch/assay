@@ -110,9 +110,17 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _check_options(args) -> None:
+    """Values argparse accepts but that would quietly do the wrong thing."""
+    floor = getattr(args, "confidence_floor", 0.0)
+    if not 0 <= floor <= 1:
+        raise BadRequest(f"--confidence-floor must be from 0 to 1 (got {floor}); 0.8 means abstain below 80% sure")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        _check_options(args)
         if args.cmd == "backends":
             print(json.dumps(BACKENDS, indent=2))
             return 0

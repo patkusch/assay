@@ -140,5 +140,17 @@ class Decide(unittest.TestCase):
         self.assertTrue(json.loads(out)["answers"]["q1"]["calibrated"] in (True, False))
 
 
+class OptionChecks(unittest.TestCase):
+    def refused(self, *extra):
+        code, out, err = call(["decide", "--backend", "keyword", "--state", STATE,
+                               "--question", "choice:Which part:payment|search", *extra])
+        self.assertEqual(code, 2, extra)
+        self.assertEqual(out, "")
+        return json.loads(err)["error"]
+
+    def test_confidence_floor_must_be_from_0_to_1(self):
+        for floor in ("1.5", "-0.1", "80"):
+            self.assertIn("--confidence-floor must be from 0 to 1", self.refused("--confidence-floor", floor))
+
 if __name__ == "__main__":
     unittest.main()

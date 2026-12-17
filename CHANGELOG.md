@@ -19,6 +19,7 @@
 - Adapters and receipts for the open clones von and openJev-verdict-2.0.
 - Scoreboard says "not applicable" when a model never flips under reordering, instead of failing it.
 - Example requests, Makefile, and a doc on how assay lines up with Jev.
+- `--confidence-floor 80` (meant as 80%) or any value above 1 made every answer abstain without saying why. A floor outside 0 to 1 is now refused.
 
 ## 0.1.0 (2026-09-24)
 - Engine: rotated option orders, averaged odds, typed answers with `stability`.
