@@ -151,6 +151,8 @@ class OptionChecks(unittest.TestCase):
     def test_confidence_floor_must_be_from_0_to_1(self):
         for floor in ("1.5", "-0.1", "80"):
             self.assertIn("--confidence-floor must be from 0 to 1", self.refused("--confidence-floor", floor))
+    def test_handover_calibration_needs_handover(self):
+        self.assertIn("--handover-calibration only applies with --handover", self.refused("--handover-calibration", "big.json"))
 
 if __name__ == "__main__":
     unittest.main()
