@@ -21,6 +21,7 @@
 - Example requests, Makefile, and a doc on how assay lines up with Jev.
 - `--confidence-floor 80` (meant as 80%) or any value above 1 made every answer abstain without saying why. A floor outside 0 to 1 is now refused.
 - `--handover-calibration` given without `--handover` was ignored without a word. It is now refused.
+- `--orders 0` or a negative number was quietly treated as 1. It is now refused.
 
 ## 0.1.0 (2026-09-24)
 - Engine: rotated option orders, averaged odds, typed answers with `stability`.
